@@ -24,6 +24,11 @@ static const struct {
     "[0,1,2,3,4,5,6]",
   },
   {
+    "Forward slice with negative start and implicit end",
+    "$[-3::]",
+    "[4,5,6]",
+  },
+  {
     "Negative step selects elements after end index",
     "$[:5:-1]",
     "[6]",

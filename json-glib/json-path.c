@@ -530,13 +530,20 @@ json_path_compile (JsonPath    *path,
                             goto fail;
                           }
 
-                        slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
-                        if (slice_step == 0)
+                        if (g_ascii_isdigit (*end_p))
                           {
-                            g_set_error_literal (error, JSON_PATH_ERROR,
-                                                 JSON_PATH_ERROR_INVALID_QUERY,
-                                                 "Slice step cannot be zero");
-                            goto fail;
+                            slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
+                            if (slice_step == 0)
+                              {
+                                g_set_error_literal (error, JSON_PATH_ERROR,
+                                                     JSON_PATH_ERROR_INVALID_QUERY,
+                                                     "Slice step cannot be zero");
+                                goto fail;
+                              }
+                          }
+                        else if (sign == -1)
+                          {
+                            slice_step = -1;
                           }
 
                         if (*end_p != ']')
@@ -670,13 +677,20 @@ json_path_compile (JsonPath    *path,
                             goto fail;
                           }
 
-                        slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
-                        if (slice_step == 0)
+                        if (g_ascii_isdigit (*end_p))
                           {
-                            g_set_error_literal (error, JSON_PATH_ERROR,
-                                                 JSON_PATH_ERROR_INVALID_QUERY,
-                                                 "Slice step cannot be zero");
-                            goto fail;
+                            slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
+                            if (slice_step == 0)
+                              {
+                                g_set_error_literal (error, JSON_PATH_ERROR,
+                                                     JSON_PATH_ERROR_INVALID_QUERY,
+                                                     "Slice step cannot be zero");
+                                goto fail;
+                              }
+                          }
+                        else if (sign == -1)
+                          {
+                            slice_step = -1;
                           }
                       }
 

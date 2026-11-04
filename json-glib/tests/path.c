@@ -73,11 +73,11 @@ static const struct {
     JSON_PATH_ERROR_INVALID_QUERY,
   },
   {
-    "INVALID: Malformed slice (missing step)",
+    "Slice with trailing colon and implicit step.",
     "$.store.book[0:1:]",
-    NULL,
-    FALSE,
-    JSON_PATH_ERROR_INVALID_QUERY,
+    "[{\"category\":\"reference\",\"author\":\"Nigel Rees\",\"title\":\"Sayings of the Century\",\"price\":\"8.95\"}]",
+    TRUE,
+    0,
   },
   {
     "INVALID: Malformed set",
