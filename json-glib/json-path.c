@@ -488,6 +488,16 @@ json_path_compile (JsonPath    *path,
                   {
                     sign = -1;
                     end_p += 1;
+
+                    if (!g_ascii_isdigit (*end_p) && *end_p != ':')
+                      {
+                        g_set_error (error, JSON_PATH_ERROR,
+                                     JSON_PATH_ERROR_INVALID_QUERY,
+                                     _("Invalid array index definition “%*s”"),
+                                     (int)(end_p - p),
+                                     p + 1);
+                        goto fail;
+                      }
                   }
 
                 /* slice with missing start */
@@ -509,6 +519,16 @@ json_path_compile (JsonPath    *path,
                           }
                         else
                           sign = 1;
+
+                        if (sign == -1 && !g_ascii_isdigit (*end_p))
+                          {
+                            g_set_error (error, JSON_PATH_ERROR,
+                                         JSON_PATH_ERROR_INVALID_QUERY,
+                                         _("Malformed slice expression “%*s”"),
+                                         (int)(end_p - p),
+                                         p + 1);
+                            goto fail;
+                          }
 
                         slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
                         if (slice_step == 0)
@@ -563,6 +583,17 @@ json_path_compile (JsonPath    *path,
                         else
                           sign = 1;
 
+                        if (sign == -1 && !g_ascii_isdigit (*end_p))
+                          {
+                            g_array_unref (indices);
+                            g_set_error (error, JSON_PATH_ERROR,
+                                         JSON_PATH_ERROR_INVALID_QUERY,
+                                         _("Invalid set definition “%*s”"),
+                                         (int)(end_p - p),
+                                         p + 1);
+                            goto fail;
+                          }
+
                         idx = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
                         if (!(*end_p == ',' || *end_p == ']'))
                           {
@@ -600,6 +631,16 @@ json_path_compile (JsonPath    *path,
                       {
                         sign = -1;
                         end_p += 1;
+
+                        if (!g_ascii_isdigit (*end_p))
+                          {
+                            g_set_error (error, JSON_PATH_ERROR,
+                                         JSON_PATH_ERROR_INVALID_QUERY,
+                                         _("Invalid slice definition “%*s”"),
+                                         (int)(end_p - p),
+                                         p + 1);
+                            goto fail;
+                          }
                       }
                     else
                       sign = 1;
@@ -618,6 +659,16 @@ json_path_compile (JsonPath    *path,
                           }
                         else
                           sign = 1;
+
+                        if (sign == -1 && !g_ascii_isdigit (*end_p))
+                          {
+                            g_set_error (error, JSON_PATH_ERROR,
+                                         JSON_PATH_ERROR_INVALID_QUERY,
+                                         _("Invalid slice definition “%*s”"),
+                                         (int)(end_p - p),
+                                         p + 1);
+                            goto fail;
+                          }
 
                         slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
                         if (slice_step == 0)
