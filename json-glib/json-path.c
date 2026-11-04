@@ -533,13 +533,6 @@ json_path_compile (JsonPath    *path,
                         if (g_ascii_isdigit (*end_p))
                           {
                             slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
-                            if (slice_step == 0)
-                              {
-                                g_set_error_literal (error, JSON_PATH_ERROR,
-                                                     JSON_PATH_ERROR_INVALID_QUERY,
-                                                     "Slice step cannot be zero");
-                                goto fail;
-                              }
                           }
                         else if (sign == -1)
                           {
@@ -680,13 +673,6 @@ json_path_compile (JsonPath    *path,
                         if (g_ascii_isdigit (*end_p))
                           {
                             slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
-                            if (slice_step == 0)
-                              {
-                                g_set_error_literal (error, JSON_PATH_ERROR,
-                                                     JSON_PATH_ERROR_INVALID_QUERY,
-                                                     "Slice step cannot be zero");
-                                goto fail;
-                              }
                           }
                         else if (sign == -1)
                           {
@@ -984,6 +970,9 @@ walk_path_node (GList      *path,
 
           len = (int) json_array_get_length (array);
           step = node->data.slice.step;
+
+          if (step == 0)
+            break;
 
           if (node->data.slice.start_set)
             start = node->data.slice.start;

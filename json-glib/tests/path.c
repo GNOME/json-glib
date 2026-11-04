@@ -101,11 +101,11 @@ static const struct {
     JSON_PATH_ERROR_INVALID_QUERY,
   },
   {
-    "INVALID: Malformed slice (zero step)",
+    "Zero step yields empty result.",
     "$.store.book[0:2:0]",
-    NULL,
-    FALSE,
-    JSON_PATH_ERROR_INVALID_QUERY,
+    "[]",
+    TRUE,
+    0,
   },
   {
     "INVALID: Double negative in index",
