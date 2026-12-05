@@ -116,7 +116,7 @@ static const struct {
   },
   {
     "INVALID: slice with malformed step",
-    "$[5:6:-]",
+    "$[::-]",
     NULL,
     FALSE,
     JSON_PATH_ERROR_INVALID_QUERY,
