@@ -537,10 +537,6 @@ json_path_compile (JsonPath    *path,
                           {
                             slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
                           }
-                        else if (sign == -1)
-                          {
-                            slice_step = -1;
-                          }
 
                         if (*end_p != ']')
                           {
