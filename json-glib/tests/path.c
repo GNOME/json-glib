@@ -108,6 +108,20 @@ static const struct {
     JSON_PATH_ERROR_INVALID_QUERY,
   },
   {
+    "INVALID: slice with malformed end index",
+    "$[5:-]",
+    NULL,
+    FALSE,
+    JSON_PATH_ERROR_INVALID_QUERY,
+  },
+  {
+    "INVALID: slice with malformed step",
+    "$[5:6:-]",
+    NULL,
+    FALSE,
+    JSON_PATH_ERROR_INVALID_QUERY,
+  },
+  {
     "Zero step yields empty result.",
     "$.store.book[0:2:0]",
     "[]",
