@@ -16,6 +16,7 @@ tests = [
   'object',
   'parser',
   'path',
+  'path2',
   'reader',
   'serialize-simple',
   'serialize-complex',
