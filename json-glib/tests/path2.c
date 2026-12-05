@@ -34,7 +34,7 @@ static const struct {
     "[6]",
   },
   {
-    "Reverse from beyond end to index 0 exclusive",
+    "Reverse from before end to index 0 exclusive",
     "$[5:0:-1]",
     "[5,4,3,2,1]",
   },
@@ -54,7 +54,7 @@ static const struct {
     "[]",
   },
   {
-    "Reverse with step -2 from beyond end",
+    "Reverse with step -2 from before end",
     "$[5:0:-2]",
     "[5,3,1]",
   },
