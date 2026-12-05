@@ -335,8 +335,10 @@ json_path_foreach_print (gpointer data,
       break;
 
     case JSON_PATH_NODE_ELEMENT_SLICE:
-      g_string_append_printf (buf, "<slice start '%d', end '%d', step '%d'",
+      g_string_append_printf (buf, "<slice start_set '%d', start '%d', end_set '%d', end '%d', step '%d'",
+                              cur_node->data.slice.start_set,
                               cur_node->data.slice.start,
+                              cur_node->data.slice.end_set,
                               cur_node->data.slice.end,
                               cur_node->data.slice.step);
       break;
