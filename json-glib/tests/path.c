@@ -122,6 +122,13 @@ static const struct {
     JSON_PATH_ERROR_INVALID_QUERY,
   },
   {
+    "INVALID: slice with garbage after the step",
+    "$[::5p]",
+    NULL,
+    FALSE,
+    JSON_PATH_ERROR_INVALID_QUERY,
+  },
+  {
     "Zero step yields empty result.",
     "$.store.book[0:2:0]",
     "[]",
