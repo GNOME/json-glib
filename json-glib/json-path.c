@@ -489,7 +489,8 @@ json_path_compile (JsonPath    *path,
                     sign = -1;
                     end_p += 1;
 
-                    if (!g_ascii_isdigit (*end_p) && *end_p != ':')
+                    /* After a sign, we must have digits */
+                    if (!g_ascii_isdigit (*end_p))
                       {
                         g_set_error (error, JSON_PATH_ERROR,
                                      JSON_PATH_ERROR_INVALID_QUERY,
