@@ -210,7 +210,10 @@ struct _PathNode
     struct { int n_indices; int *indices; } set;
 
     /* JSON_PATH_NODE_ELEMENT_SLICE */
-    struct { int start, end, step; } slice;
+    struct { int start, end, step;
+             guint start_set : 1;
+             guint end_set   : 1;
+    } slice;
   } data;
 };
 
@@ -332,8 +335,10 @@ json_path_foreach_print (gpointer data,
       break;
 
     case JSON_PATH_NODE_ELEMENT_SLICE:
-      g_string_append_printf (buf, "<slice start '%d', end '%d', step '%d'",
+      g_string_append_printf (buf, "<slice start_set '%d', start '%d', end_set '%d', end '%d', step '%d'",
+                              cur_node->data.slice.start_set,
                               cur_node->data.slice.start,
+                              cur_node->data.slice.end_set,
                               cur_node->data.slice.end,
                               cur_node->data.slice.step);
       break;
@@ -485,12 +490,25 @@ json_path_compile (JsonPath    *path,
                   {
                     sign = -1;
                     end_p += 1;
+
+                    /* After a sign, we must have digits */
+                    if (!g_ascii_isdigit (*end_p))
+                      {
+                        g_set_error (error, JSON_PATH_ERROR,
+                                     JSON_PATH_ERROR_INVALID_QUERY,
+                                     _("Invalid array index definition “%*s”"),
+                                     (int)(end_p - p),
+                                     p + 1);
+                        goto fail;
+                      }
                   }
 
                 /* slice with missing start */
                 if (*end_p == ':')
                   {
-                    int slice_end = g_ascii_strtoll (end_p + 1, (char **) &end_p, 10) * sign;
+                    const char *end_start = end_p + 1;
+                    int slice_end = g_ascii_strtoll (end_start, (char **) &end_p, 10) * sign;
+                    gboolean end_set = (end_p != end_start);
                     int slice_step = 1;
 
                     if (*end_p == ':')
@@ -505,13 +523,19 @@ json_path_compile (JsonPath    *path,
                         else
                           sign = 1;
 
-                        slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
-                        if (slice_step == 0)
+                        if (sign == -1 && !g_ascii_isdigit (*end_p))
                           {
-                            g_set_error_literal (error, JSON_PATH_ERROR,
-                                                 JSON_PATH_ERROR_INVALID_QUERY,
-                                                 "Slice step cannot be zero");
+                            g_set_error (error, JSON_PATH_ERROR,
+                                         JSON_PATH_ERROR_INVALID_QUERY,
+                                         _("Malformed slice expression “%*s”"),
+                                         (int)(end_p - p),
+                                         p + 1);
                             goto fail;
+                          }
+
+                        if (g_ascii_isdigit (*end_p))
+                          {
+                            slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
                           }
 
                         if (*end_p != ']')
@@ -528,7 +552,9 @@ json_path_compile (JsonPath    *path,
                     node = g_new0 (PathNode, 1);
                     node->node_type = JSON_PATH_NODE_ELEMENT_SLICE;
                     node->data.slice.start = 0;
+                    node->data.slice.start_set = FALSE;
                     node->data.slice.end = slice_end;
+                    node->data.slice.end_set = end_set;
                     node->data.slice.step = slice_step;
 
                     nodes = g_list_prepend (nodes, node);
@@ -555,6 +581,17 @@ json_path_compile (JsonPath    *path,
                           }
                         else
                           sign = 1;
+
+                        if (sign == -1 && !g_ascii_isdigit (*end_p))
+                          {
+                            g_array_unref (indices);
+                            g_set_error (error, JSON_PATH_ERROR,
+                                         JSON_PATH_ERROR_INVALID_QUERY,
+                                         _("Invalid set definition “%*s”"),
+                                         (int)(end_p - p),
+                                         p + 1);
+                            goto fail;
+                          }
 
                         idx = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
                         if (!(*end_p == ',' || *end_p == ']'))
@@ -583,7 +620,9 @@ json_path_compile (JsonPath    *path,
                   {
                     int slice_start = idx;
                     int slice_end = 0;
+                    gboolean end_set;
                     int slice_step = 1;
+                    const char *end_num_start;
 
                     end_p += 1;
 
@@ -591,11 +630,23 @@ json_path_compile (JsonPath    *path,
                       {
                         sign = -1;
                         end_p += 1;
+
+                        if (!g_ascii_isdigit (*end_p))
+                          {
+                            g_set_error (error, JSON_PATH_ERROR,
+                                         JSON_PATH_ERROR_INVALID_QUERY,
+                                         _("Invalid slice definition “%*s”"),
+                                         (int)(end_p - p),
+                                         p + 1);
+                            goto fail;
+                          }
                       }
                     else
                       sign = 1;
 
+                    end_num_start = end_p;
                     slice_end = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
+                    end_set = (end_p != end_num_start);
                     if (*end_p == ':')
                       {
                         end_p += 1;
@@ -608,13 +659,23 @@ json_path_compile (JsonPath    *path,
                         else
                           sign = 1;
 
-                        slice_step = g_ascii_strtoll (end_p + 1, (char **) &end_p, 10) * sign;
-                        if (slice_step == 0)
+                        if (sign == -1 && !g_ascii_isdigit (*end_p))
                           {
-                            g_set_error_literal (error, JSON_PATH_ERROR,
-                                                 JSON_PATH_ERROR_INVALID_QUERY,
-                                                 "Slice step cannot be zero");
+                            g_set_error (error, JSON_PATH_ERROR,
+                                         JSON_PATH_ERROR_INVALID_QUERY,
+                                         _("Invalid slice definition “%*s”"),
+                                         (int)(end_p - p),
+                                         p + 1);
                             goto fail;
+                          }
+
+                        if (g_ascii_isdigit (*end_p))
+                          {
+                            slice_step = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
+                          }
+                        else if (sign == -1)
+                          {
+                            slice_step = -1;
                           }
                       }
 
@@ -631,7 +692,9 @@ json_path_compile (JsonPath    *path,
                     node = g_new0 (PathNode, 1);
                     node->node_type = JSON_PATH_NODE_ELEMENT_SLICE;
                     node->data.slice.start = slice_start;
+                    node->data.slice.start_set = TRUE;
                     node->data.slice.end = slice_end;
+                    node->data.slice.end_set = end_set;
                     node->data.slice.step = slice_step;
                     nodes = g_list_prepend (nodes, node);
                     p = end_p;
@@ -902,32 +965,64 @@ walk_path_node (GList      *path,
       if (JSON_NODE_HOLDS_ARRAY (root))
         {
           JsonArray *array = json_node_get_array (root);
-          int i, start, end;
+          int i, start, end, step, len;
 
-          if (node->data.slice.start < 0)
+          len = (int) json_array_get_length (array);
+          step = node->data.slice.step;
+
+          if (step == 0)
+            break;
+
+          if (node->data.slice.start_set)
+            start = node->data.slice.start;
+          else
+            start = (step > 0) ? 0 : len - 1;
+
+          if (node->data.slice.end_set)
+            end = node->data.slice.end;
+          else
+            end = (step > 0) ? len : -(len + 1);
+
+          /* RFC 9535 normalization */
+          if (start < 0)
+            start = len + start;
+          if (end < 0)
+            end = len + end;
+
+          if (step > 0)
             {
-              start = json_array_get_length (array)
-                    + node->data.slice.start;
+              start = CLAMP (start, 0, len);
+              end = CLAMP (end, 0, len);
 
-              end = json_array_get_length (array)
-                  + node->data.slice.end;
+              for (i = start; i < end; i += step)
+                {
+                  JsonNode *element = json_array_get_element (array, i);
+
+                  if (path->next != NULL)
+                    walk_path_node (path->next, element, results);
+                  else
+                    {
+                      JSON_NOTE (PATH, "slice element '%d'", i);
+                      json_array_add_element (results, json_node_copy (element));
+                    }
+                }
             }
           else
             {
-              start = node->data.slice.start;
-              end = node->data.slice.end;
-            }
+              start = CLAMP (start, -1, len - 1);
+              end = CLAMP (end, -1, len - 1);
 
-          for (i = start; i < end; i += node->data.slice.step)
-            {
-              JsonNode *element = json_array_get_element (array, i);
-
-              if (path->next != NULL)
-                walk_path_node (path->next, element, results);
-              else
+              for (i = start; i > end; i += step)
                 {
-                  JSON_NOTE (PATH, "slice element '%d'", i);
-                  json_array_add_element (results, json_node_copy (element));
+                  JsonNode *element = json_array_get_element (array, i);
+
+                  if (path->next != NULL)
+                    walk_path_node (path->next, element, results);
+                  else
+                    {
+                      JSON_NOTE (PATH, "slice element '%d'", i);
+                      json_array_add_element (results, json_node_copy (element));
+                    }
                 }
             }
         }
