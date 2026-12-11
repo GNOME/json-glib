@@ -129,6 +129,13 @@ static const struct {
     JSON_PATH_ERROR_INVALID_QUERY,
   },
   {
+    "INVALID: bug #19, empty index selector ",
+    "$.foo[]",
+    NULL,
+    FALSE,
+    JSON_PATH_ERROR_INVALID_QUERY,
+  },
+  {
     "Zero step yields empty result.",
     "$.store.book[0:2:0]",
     "[]",

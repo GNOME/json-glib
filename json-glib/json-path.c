@@ -562,9 +562,20 @@ json_path_compile (JsonPath    *path,
                     break;
                   }
 
-                idx = g_ascii_strtoll (end_p, (char **) &end_p, 10) * sign;
+                const char *idx_start = end_p;
+                idx = g_ascii_strtoll (idx_start, (char **) &end_p, 10) * sign;
 
-                if (*end_p == ',')
+                if (idx == 0 && idx_start == end_p)
+                  {
+                    /* no number was read; error out */
+                    g_set_error (error, JSON_PATH_ERROR,
+                                 JSON_PATH_ERROR_INVALID_QUERY,
+                                 _("Invalid array index definition “%*s”"),
+                                 (int)(end_p - p),
+                                 p + 1);
+                    goto fail;
+                  }
+                else if (*end_p == ',')
                   {
                     GArray *indices = g_array_new (FALSE, TRUE, sizeof (int));
 
