@@ -1,0 +1,278 @@
+# Azerbaijani translation for json-glib.
+# Copyright (C) 2026 json-glib's COPYRIGHT HOLDER
+# This file is distributed under the same license as the json-glib package.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: json-glib main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/json-glib/issues/\n"
+"POT-Creation-Date: 2026-12-11 19:04+0000\n"
+"PO-Revision-Date: 2026-12-26 04:00+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: json-glib/json-glib-format.c:59
+msgid "Prettify output"
+msgstr "Çıxışı oxunaqlı formatla"
+
+#: json-glib/json-glib-format.c:60
+msgid "Indentation spaces"
+msgstr "Girinti boşluqları"
+
+#: json-glib/json-glib-format.c:60
+msgid "SPACES"
+msgstr "BOŞLUQLAR"
+
+#: json-glib/json-glib-format.c:61
+msgid "Output file"
+msgstr "Çıxış faylı"
+
+#: json-glib/json-glib-format.c:61 json-glib/json-glib-validate.c:108
+msgid "FILE"
+msgstr "FAYL"
+
+#: json-glib/json-glib-format.c:62
+msgid "FILE…"
+msgstr "FAYL…"
+
+#. Translators: the first %s is the program name, the second one
+#. * is the URI of the file, the third is the error message.
+#: json-glib/json-glib-format.c:88 json-glib/json-glib-format.c:124
+#, c-format
+msgid "%s: %s: error opening file: %s\n"
+msgstr "%s: %s: fayl açılarkən xəta baş verdi: %s\n"
+
+#. Translators: the first %s is the program name, the second one
+#. * is the URI of the file, the third is the error message.
+#: json-glib/json-glib-format.c:102 json-glib/json-glib-validate.c:79
+#, c-format
+msgid "%s: %s: error parsing file: %s\n"
+msgstr "%s: %s: fayl təhlil edilərkən xəta baş verdi: %s\n"
+
+#. Translators: the first %s is the program name, the
+#. * second one is the URI of the file.
+#: json-glib/json-glib-format.c:144
+#, c-format
+msgid "%s: %s: error writing to stdout"
+msgstr "%s: %s: stdout-a yazılarkən xəta baş verdi"
+
+#. Translators: the first %s is the program name, the second one
+#. * is the URI of the file, the third is the error message.
+#: json-glib/json-glib-format.c:168
+#, c-format
+msgid "%s: %s: error closing: %s\n"
+msgstr "%s: %s: bağlanarkən xəta baş verdi: %s\n"
+
+#. Translators: this message will appear after the usage string
+#. and before the list of options.
+#: json-glib/json-glib-format.c:204
+msgid "Format JSON files."
+msgstr "JSON fayllarını formatla."
+
+#: json-glib/json-glib-format.c:205
+msgid "json-glib-format formats JSON resources."
+msgstr "json-glib-format JSON resurslarını formatlayır."
+
+#. Translators: the %s is the program name. This error message
+#. * means the user is calling json-glib-validate without any
+#. * argument.
+#: json-glib/json-glib-format.c:220 json-glib/json-glib-validate.c:129
+#, c-format
+msgid "Error parsing commandline options: %s\n"
+msgstr "Əmr sətri seçimləri təhlil edilərkən xəta baş verdi: %s\n"
+
+#: json-glib/json-glib-format.c:222 json-glib/json-glib-format.c:236
+#: json-glib/json-glib-validate.c:131 json-glib/json-glib-validate.c:145
+#, c-format
+msgid "Try “%s --help” for more information."
+msgstr "Daha çox məlumat üçün “%s --help” yazın."
+
+#. Translators: the %s is the program name. This error message
+#. * means the user is calling json-glib-validate without any
+#. * argument.
+#: json-glib/json-glib-format.c:234 json-glib/json-glib-validate.c:143
+#, c-format
+msgid "%s: missing files"
+msgstr "%s: fayllar çatışmır"
+
+#. Translators: the first %s is the program name, the second one
+#. * is the URI of the file, the third is the error message.
+#: json-glib/json-glib-validate.c:64
+#, c-format
+msgid "%s: %s: error reading file: %s\n"
+msgstr "%s: %s: fayl oxunarkən xəta baş verdi: %s\n"
+
+#. Translators: this message will appear after the usage string
+#. and before the list of options.
+#: json-glib/json-glib-validate.c:111
+msgid "Validate JSON files."
+msgstr "JSON fayllarını yoxla."
+
+#: json-glib/json-glib-validate.c:112
+msgid "json-glib-validate validates JSON data at the given URI."
+msgstr "json-glib-validate verilmiş URI-dəki JSON verilənlərini yoxlayır."
+
+#. translators: the %s is the name of the data structure
+#: json-glib/json-gobject.c:930
+#, c-format
+msgid "Expecting a JSON object, but the root node is of type “%s”"
+msgstr "JSON obyekti gözlənilirdi, lakin kök düyünün növü “%s”"
+
+#. translators: the '%s' is the type name
+#: json-glib/json-gvariant.c:484
+#, c-format
+msgid "Unexpected type “%s” in JSON node"
+msgstr "JSON düyünündə gözlənilməz növ: “%s”"
+
+#: json-glib/json-gvariant.c:557
+msgid "Missing elements in JSON array to conform to a tuple"
+msgstr "Çoxluğa uyğunlaşmaq üçün JSON massivində elementlər çatışmır"
+
+#: json-glib/json-gvariant.c:586
+msgid "Missing closing symbol “)” in the GVariant tuple type"
+msgstr "GVariant çoxluq növündə bağlayıcı “)” simvolu çatışmır"
+
+#: json-glib/json-gvariant.c:594
+msgid "Unexpected extra elements in JSON array"
+msgstr "JSON massivində gözlənilməz əlavə elementlər var"
+
+#: json-glib/json-gvariant.c:896
+msgid "Invalid string value converting to GVariant"
+msgstr "GVariant-a çevirmə zamanı etibarsız sətir dəyəri"
+
+#: json-glib/json-gvariant.c:951
+msgid ""
+"A GVariant dictionary entry expects a JSON object with exactly one member"
+msgstr ""
+"GVariant lüğət qeydi üçün yalnız bir üzvü olan JSON obyekti gözlənilir"
+
+#: json-glib/json-gvariant.c:1229
+#, c-format
+msgid "GVariant class “%c” not supported"
+msgstr "“%c” GVariant sinfi dəstəklənmir"
+
+#: json-glib/json-gvariant.c:1283
+msgid "Invalid GVariant signature"
+msgstr "Etibarsız GVariant imzası"
+
+#: json-glib/json-gvariant.c:1337
+msgid "JSON data is empty"
+msgstr "JSON verilənləri boşdur"
+
+#. translators: %s: is the file name, the first %d is the line
+#. * number, the second %d is the position on the line, and %s is
+#. * the error message
+#: json-glib/json-parser.c:1180
+#, c-format
+msgid "%s:%d:%d: Parse error: %s"
+msgstr "%s:%d:%d: Təhlil xətası: %s"
+
+#: json-glib/json-parser.c:1261
+msgid "JSON data must be UTF-8 encoded"
+msgstr "JSON verilənləri UTF-8 ilə kodlaşdırılmalıdır"
+
+#: json-glib/json-path.c:396
+msgid "Only one root node is allowed in a JSONPath expression"
+msgstr "JSONPath ifadəsində yalnız bir kök düyünə icazə verilir"
+
+#. translators: the %c is the invalid character
+#: json-glib/json-path.c:405
+#, c-format
+msgid "Root node followed by invalid character “%c”"
+msgstr "Kök düyündən sonra etibarsız “%c” simvolu gəlir"
+
+#: json-glib/json-path.c:445
+msgid "Missing member name or wildcard after . character"
+msgstr ". simvolundan sonra üzv adı və ya əvəzedici simvol çatışmır"
+
+#: json-glib/json-path.c:499 json-glib/json-path.c:573
+#: json-glib/json-path.c:727
+#, c-format
+msgid "Invalid array index definition “%*s”"
+msgstr "“%*s” massiv indeksi tərifi etibarsızdır"
+
+#: json-glib/json-path.c:530 json-glib/json-path.c:545
+#, c-format
+msgid "Malformed slice expression “%*s”"
+msgstr "“%*s” dilim ifadəsi yanlış formalaşdırılıb"
+
+#: json-glib/json-path.c:601 json-glib/json-path.c:613
+#, c-format
+msgid "Invalid set definition “%*s”"
+msgstr "“%*s” dəst tərifi etibarsızdır"
+
+#: json-glib/json-path.c:649 json-glib/json-path.c:677
+#: json-glib/json-path.c:697
+#, c-format
+msgid "Invalid slice definition “%*s”"
+msgstr "“%*s” dilim tərifi etibarsızdır"
+
+#: json-glib/json-path.c:746
+#, c-format
+msgid "Invalid first character “%c”"
+msgstr "Etibarsız ilk simvol: “%c”"
+
+#: json-glib/json-reader.c:522
+#, c-format
+msgid ""
+"The current node is of type “%s”, but an array or an object was expected."
+msgstr "Cari düyünün növü “%s”, lakin massiv və ya obyekt gözlənilirdi."
+
+#: json-glib/json-reader.c:534
+#, c-format
+msgid ""
+"The index “%d” is greater than the size of the array at the current "
+"position."
+msgstr "“%d” indeksi cari mövqedəki massivin ölçüsündən böyükdür."
+
+#: json-glib/json-reader.c:551
+#, c-format
+msgid ""
+"The index “%d” is greater than the size of the object at the current "
+"position."
+msgstr "“%d” indeksi cari mövqedəki obyektin ölçüsündən böyükdür."
+
+#: json-glib/json-reader.c:634 json-glib/json-reader.c:807
+#: json-glib/json-reader.c:856 json-glib/json-reader.c:895
+#: json-glib/json-reader.c:935 json-glib/json-reader.c:975
+#: json-glib/json-reader.c:1015 json-glib/json-reader.c:1062
+#: json-glib/json-reader.c:1100 json-glib/json-reader.c:1128
+msgid "No node available at the current position"
+msgstr "Cari mövqedə əlçatan düyün yoxdur"
+
+#: json-glib/json-reader.c:641
+#, c-format
+msgid "The current position holds a “%s” and not an array"
+msgstr "Cari mövqedə massiv deyil, “%s” var"
+
+#: json-glib/json-reader.c:723
+#, c-format
+msgid "The current node is of type “%s”, but an object was expected."
+msgstr "Cari düyünün növü “%s”, lakin obyekt gözlənilirdi."
+
+#: json-glib/json-reader.c:730
+#, c-format
+msgid "The member “%s” is not defined in the object at the current position."
+msgstr "“%s” üzvü cari mövqedəki obyektdə təyin edilməyib."
+
+#: json-glib/json-reader.c:814 json-glib/json-reader.c:863
+#, c-format
+msgid "The current position holds a “%s” and not an object"
+msgstr "Cari mövqedə obyekt deyil, “%s” var"
+
+#: json-glib/json-reader.c:904 json-glib/json-reader.c:944
+#: json-glib/json-reader.c:984 json-glib/json-reader.c:1024
+#: json-glib/json-reader.c:1071
+#, c-format
+msgid "The current position holds a “%s” and not a value"
+msgstr "Cari mövqedə dəyər deyil, “%s” var"
+
+#: json-glib/json-reader.c:1032
+msgid "The current position does not hold a string type"
+msgstr "Cari mövqedə sətir növü yoxdur"
