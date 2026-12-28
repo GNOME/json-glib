@@ -7,16 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: json-glib master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/json-glib/issues/\n"
-"POT-Creation-Date: 2024-09-03 21:07+0000\n"
-"PO-Revision-Date: 2024-09-11 22:43+0300\n"
-"Last-Translator: Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>\n"
-"Language-Team: Latvian <lata-l10n@googlegroups.com>\n"
+"POT-Creation-Date: 2026-12-11 19:04+0000\n"
+"PO-Revision-Date: 2026-12-28 14:30+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 :"
-" 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 && n%100!=11 ? 1 : 2);\n"
 "X-Generator: Lokalize 23.08.5\n"
 
 #: json-glib/json-glib-format.c:59
@@ -45,7 +44,6 @@ msgstr "DATNE…"
 
 #. Translators: the first %s is the program name, the second one
 #. * is the URI of the file, the third is the error message.
-#.
 #: json-glib/json-glib-format.c:88 json-glib/json-glib-format.c:124
 #, c-format
 msgid "%s: %s: error opening file: %s\n"
@@ -53,7 +51,6 @@ msgstr "%s: %s: kļūda, atverot datni: %s\n"
 
 #. Translators: the first %s is the program name, the second one
 #. * is the URI of the file, the third is the error message.
-#.
 #: json-glib/json-glib-format.c:102 json-glib/json-glib-validate.c:79
 #, c-format
 msgid "%s: %s: error parsing file: %s\n"
@@ -61,15 +58,13 @@ msgstr "%s: %s: kļūda, parsējot datni: %s\n"
 
 #. Translators: the first %s is the program name, the
 #. * second one is the URI of the file.
-#.
 #: json-glib/json-glib-format.c:144
 #, c-format
 msgid "%s: %s: error writing to stdout"
-msgstr "%s: %s, kļūda, rakstot uz stdout"
+msgstr "%s: %s: kļūda, rakstot uz stdout"
 
 #. Translators: the first %s is the program name, the second one
 #. * is the URI of the file, the third is the error message.
-#.
 #: json-glib/json-glib-format.c:168
 #, c-format
 msgid "%s: %s: error closing: %s\n"
@@ -88,33 +83,28 @@ msgstr "json-glib-format formatē JSON resursus."
 #. Translators: the %s is the program name. This error message
 #. * means the user is calling json-glib-validate without any
 #. * argument.
-#.
 #: json-glib/json-glib-format.c:220 json-glib/json-glib-validate.c:129
 #, c-format
 msgid "Error parsing commandline options: %s\n"
 msgstr "Kļūda, parsējot komandrindas opcijas — %s\n"
 
-#: json-glib/json-glib-format.c:222 json-glib/json-glib-format.c:236
-#: json-glib/json-glib-validate.c:131 json-glib/json-glib-validate.c:145
+#: json-glib/json-glib-format.c:222 json-glib/json-glib-format.c:236 json-glib/json-glib-validate.c:131 json-glib/json-glib-validate.c:145
 #, c-format
 msgid "Try “%s --help” for more information."
-msgstr "Lietojiet “%s --help”, lai uzzinātu vairāk."
+msgstr "Lietojiet „%s --help”, lai uzzinātu vairāk."
 
 #. Translators: the %s is the program name. This error message
 #. * means the user is calling json-glib-validate without any
 #. * argument.
-#.
 #: json-glib/json-glib-format.c:234 json-glib/json-glib-validate.c:143
 #, c-format
 msgid "%s: missing files"
-msgstr "%s: iztrūkstošas datnes"
+msgstr "%s: trūkst datņu"
 
 #. Translators: the first %s is the program name, the second one
 #. * is the URI of the file, the third is the error message.
-#.
 #: json-glib/json-glib-validate.c:64
 #, c-format
-#| msgid "%s: %s: error opening file: %s\n"
 msgid "%s: %s: error reading file: %s\n"
 msgstr "%s: %s: kļūda, lasot datni: %s\n"
 
@@ -132,13 +122,13 @@ msgstr "json-glib-validate pārbauda JSON datus dotajā URI."
 #: json-glib/json-gobject.c:930
 #, c-format
 msgid "Expecting a JSON object, but the root node is of type “%s”"
-msgstr "Gaidīja JSON objektu, bet saknes mezglam ir tips “%s”"
+msgstr "Tika gaidīts JSON objekts, bet saknes mezgla tips ir „%s”"
 
 #. translators: the '%s' is the type name
 #: json-glib/json-gvariant.c:484
 #, c-format
 msgid "Unexpected type “%s” in JSON node"
-msgstr "Negaidīts tips “%s” JSON mezglā"
+msgstr "Negaidīts tips „%s” JSON mezglā"
 
 #: json-glib/json-gvariant.c:557
 msgid "Missing elements in JSON array to conform to a tuple"
@@ -146,7 +136,7 @@ msgstr "JSON masīvā trūkst elementu, lai tas atbilstu kortežam"
 
 #: json-glib/json-gvariant.c:586
 msgid "Missing closing symbol “)” in the GVariant tuple type"
-msgstr "GVariant korteža tipā trūkst aizverošā simbola “)”"
+msgstr "GVariant korteža tipā trūkst aizverošā simbola „)”"
 
 #: json-glib/json-gvariant.c:594
 msgid "Unexpected extra elements in JSON array"
@@ -154,18 +144,16 @@ msgstr "JSON masīvā ir negaidīti papildu elementi"
 
 #: json-glib/json-gvariant.c:896
 msgid "Invalid string value converting to GVariant"
-msgstr "Pārveidojot uz GVariant, nederīga virknes vērtība"
+msgstr "Nederīga virknes vērtība, pārveidojot uz GVariant"
 
 #: json-glib/json-gvariant.c:951
-msgid ""
-"A GVariant dictionary entry expects a JSON object with exactly one member"
-msgstr ""
-"GVariant vārdnīcas ieraksts gaidīja JSON objektu ar tieši vienu locekli"
+msgid "A GVariant dictionary entry expects a JSON object with exactly one member"
+msgstr "GVariant vārdnīcas ierakstam ir vajadzīgs JSON objekts ar tieši vienu locekli"
 
 #: json-glib/json-gvariant.c:1229
 #, c-format
 msgid "GVariant class “%c” not supported"
-msgstr "GVariant klase “%c” nav atbalstīta"
+msgstr "GVariant klase „%c” nav atbalstīta"
 
 #: json-glib/json-gvariant.c:1283
 msgid "Invalid GVariant signature"
@@ -178,7 +166,6 @@ msgstr "JSON dati ir tukši"
 #. translators: %s: is the file name, the first %d is the line
 #. * number, the second %d is the position on the line, and %s is
 #. * the error message
-#.
 #: json-glib/json-parser.c:1180
 #, c-format
 msgid "%s:%d:%d: Parse error: %s"
@@ -188,100 +175,89 @@ msgstr "%s:%d:%d: parsēšanas kļūda — %s"
 msgid "JSON data must be UTF-8 encoded"
 msgstr "JSON datiem ir jābūt UTF-8 kodējumā"
 
-#: json-glib/json-path.c:391
+#: json-glib/json-path.c:396
 msgid "Only one root node is allowed in a JSONPath expression"
-msgstr "JSONPath izteiksmē ir atļauta tikai viens saknes mezgls"
+msgstr "JSONPath izteiksmē ir atļauts tikai viens saknes mezgls"
 
 #. translators: the %c is the invalid character
-#: json-glib/json-path.c:400
+#: json-glib/json-path.c:405
 #, c-format
 msgid "Root node followed by invalid character “%c”"
-msgstr "Pēc saknes mezgla seko nederīga rakstzīme “%c”"
+msgstr "Aiz saknes mezgla ir nederīga rakstzīme „%c”"
 
-#: json-glib/json-path.c:440
+#: json-glib/json-path.c:445
 msgid "Missing member name or wildcard after . character"
-msgstr "Trūkst locekļa nosaukums vai aizstājējzīme pēc . rakstzīmes"
+msgstr "Aiz rakstzīmes „.” trūkst locekļa nosaukuma vai aizstājējzīmes"
 
-#: json-glib/json-path.c:514
-#, c-format
-msgid "Malformed slice expression “%*s”"
-msgstr "Slikti formēta gabala izteiksme “%*s”"
-
-#: json-glib/json-path.c:558
-#, c-format
-msgid "Invalid set definition “%*s”"
-msgstr "Nederīga kopas definīcija “%*s”"
-
-#: json-glib/json-path.c:611
-#, c-format
-msgid "Invalid slice definition “%*s”"
-msgstr "Nederīga gabala definīcija “%*s”"
-
-#: json-glib/json-path.c:639
+#: json-glib/json-path.c:499 json-glib/json-path.c:573 json-glib/json-path.c:727
 #, c-format
 msgid "Invalid array index definition “%*s”"
-msgstr "Nederīga masīva indeksa definīcija “%*s”"
+msgstr "Nederīga masīva indeksa definīcija „%*s”"
 
-#: json-glib/json-path.c:658
+#: json-glib/json-path.c:530 json-glib/json-path.c:545
+#, c-format
+msgid "Malformed slice expression “%*s”"
+msgstr "Nepareizi veidota šķēles izteiksme „%*s”"
+
+#: json-glib/json-path.c:601 json-glib/json-path.c:613
+#, c-format
+msgid "Invalid set definition “%*s”"
+msgstr "Nederīga kopas definīcija „%*s”"
+
+#: json-glib/json-path.c:649 json-glib/json-path.c:677 json-glib/json-path.c:697
+#, c-format
+msgid "Invalid slice definition “%*s”"
+msgstr "Nederīga šķēles definīcija „%*s”"
+
+#: json-glib/json-path.c:746
 #, c-format
 msgid "Invalid first character “%c”"
-msgstr "Nederīga pirmā rakstzīme “%c”"
+msgstr "Nederīga pirmā rakstzīme „%c”"
 
 #: json-glib/json-reader.c:522
 #, c-format
-msgid ""
-"The current node is of type “%s”, but an array or an object was expected."
-msgstr "Pašreizējam mezglam ir tips “%s”, bet tika gaidīts masīvs vai objekts."
+msgid "The current node is of type “%s”, but an array or an object was expected."
+msgstr "Pašreizējā mezgla tips ir „%s”, bet tika gaidīts masīvs vai objekts."
 
 #: json-glib/json-reader.c:534
 #, c-format
-msgid ""
-"The index “%d” is greater than the size of the array at the current position."
-msgstr "Indekss “%d” dotajā pozīcijā ir lielāks kā masīva izmērs."
+msgid "The index “%d” is greater than the size of the array at the current position."
+msgstr "Indekss „%d” ir lielāks par masīva izmēru pašreizējā pozīcijā."
 
 #: json-glib/json-reader.c:551
 #, c-format
-msgid ""
-"The index “%d” is greater than the size of the object at the current "
-"position."
-msgstr "Indekss “%d” dotajā pozīcijā ir lielāks kā objekta izmērs."
+msgid "The index “%d” is greater than the size of the object at the current position."
+msgstr "Indekss „%d” ir lielāks par objekta izmēru pašreizējā pozīcijā."
 
-#: json-glib/json-reader.c:634 json-glib/json-reader.c:807
-#: json-glib/json-reader.c:856 json-glib/json-reader.c:895
-#: json-glib/json-reader.c:935 json-glib/json-reader.c:975
-#: json-glib/json-reader.c:1015 json-glib/json-reader.c:1062
-#: json-glib/json-reader.c:1100 json-glib/json-reader.c:1128
+#: json-glib/json-reader.c:634 json-glib/json-reader.c:807 json-glib/json-reader.c:856 json-glib/json-reader.c:895 json-glib/json-reader.c:935 json-glib/json-reader.c:975 json-glib/json-reader.c:1015 json-glib/json-reader.c:1062 json-glib/json-reader.c:1100 json-glib/json-reader.c:1128
 msgid "No node available at the current position"
-msgstr "Šajā pozīcija nav pieejams neviens mezgls"
+msgstr "Pašreizējā pozīcijā nav pieejams neviens mezgls"
 
 #: json-glib/json-reader.c:641
 #, c-format
 msgid "The current position holds a “%s” and not an array"
-msgstr "Šajā pozīcijā ir “%s”, nevis masīvs"
+msgstr "Šajā pozīcijā ir „%s”, nevis masīvs"
 
 #: json-glib/json-reader.c:723
 #, c-format
 msgid "The current node is of type “%s”, but an object was expected."
-msgstr "Pašreizējam mezglam ir tips “%s”, bet tika gaidīts objekts."
+msgstr "Pašreizējā mezgla tips ir „%s”, bet tika gaidīts objekts."
 
 #: json-glib/json-reader.c:730
 #, c-format
 msgid "The member “%s” is not defined in the object at the current position."
-msgstr "Šajā pozīcijā objektā loceklis “%s” nav definēts."
+msgstr "Loceklis „%s” nav definēts objektā pašreizējā pozīcijā."
 
 #: json-glib/json-reader.c:814 json-glib/json-reader.c:863
 #, c-format
 msgid "The current position holds a “%s” and not an object"
-msgstr "Šajā pozīcijā ir “%s”, nevis objekts"
+msgstr "Šajā pozīcijā ir „%s”, nevis objekts"
 
-#: json-glib/json-reader.c:904 json-glib/json-reader.c:944
-#: json-glib/json-reader.c:984 json-glib/json-reader.c:1024
-#: json-glib/json-reader.c:1071
+#: json-glib/json-reader.c:904 json-glib/json-reader.c:944 json-glib/json-reader.c:984 json-glib/json-reader.c:1024 json-glib/json-reader.c:1071
 #, c-format
 msgid "The current position holds a “%s” and not a value"
-msgstr "Šajā pozīcijā ir “%s”, nevis vērtība"
+msgstr "Šajā pozīcijā ir „%s”, nevis vērtība"
 
 #: json-glib/json-reader.c:1032
 msgid "The current position does not hold a string type"
 msgstr "Šajā pozīcijā nav virknes tipa"
-
